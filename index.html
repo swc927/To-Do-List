@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>To Do List by SWC</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="bg"></div>
+
+  <header class="app-header" aria-label="GlowFlow header">
+    <h1>To Do List by SWC</h1>
+    <p class="tagline">A gorgeous glow for everyday focus</p>
+
+    <!-- Progress section added -->
+    <section class="progress" aria-label="Completion progress">
+      <div class="progress-track" aria-hidden="true">
+        <div id="progressBar" class="progress-bar" style="width:0%"></div>
+      </div>
+      <div class="progress-text">
+        <span id="progressCount">0</span> of <span id="progressTotal">0</span> done
+        <span id="progressPercent" class="progress-percent">0%</span>
+      </div>
+    </section>
+    <!-- End progress section -->
+  </header>
+
+  <main class="container">
+    <section class="composer" aria-labelledby="add-task">
+      <h2 id="add-task" class="visually-hidden">Add a task</h2>
+      <form id="taskForm" autocomplete="off">
+        <input id="titleInput" class="input" type="text" name="title" placeholder="What needs doing" aria-label="Task title" required maxlength="140" />
+        <input id="dateInput" class="input" type="date" name="due" aria-label="Due date" />
+        <select id="priorityInput" class="select" aria-label="Priority">
+          <option value="medium" selected>Priority medium</option>
+          <option value="low">Priority low</option>
+          <option value="high">Priority high</option>
+        </select>
+        <input id="tagsInput" class="input" type="text" name="tags" placeholder="Tags for example work, home" aria-label="Tags comma separated" />
+        <button id="addBtn" class="btn primary" type="submit" aria-label="Add task">
+          Add
+        </button>
+      </form>
+      <small class="hint">
+        Press Enter to add. Use a comma for tags. Example pay bills, finance.
+      </small>
+    </section>
+
+    <section class="toolbar" aria-label="Filters and actions">
+      <input id="searchInput" class="input stretch" type="search" placeholder="Search title or tag" aria-label="Search" />
+
+      <!-- Filter pills added -->
+      <div class="filters" role="tablist" aria-label="Quick filters">
+        <button class="pill active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button class="pill" data-filter="active" role="tab">Active</button>
+        <button class="pill" data-filter="done" role="tab">Done</button>
+        <button class="pill" data-filter="high" role="tab">High</button>
+        <button class="pill" data-filter="today" role="tab">Today</button>
+      </div>
+      <!-- End filter pills -->
+
+      <div class="actions">
+        <button id="exportBtn" class="btn">Export</button>
+        <label class="btn file">
+          Import
+          <input id="importInput" type="file" accept="application/json" hidden />
+        </label>
+        <button id="clearDoneBtn" class="btn danger">Clear done</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="list-heading">
+      <h2 id="list-heading" class="visually-hidden">Tasks</h2>
+      <ul id="taskList" class="task-list" aria-live="polite"></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Keyboard shortcuts: slash to focus search, Enter to add.</p>
+  </footer>
+
+  <template id="taskItemTemplate">
+    <li class="task" draggable="true">
+      <label class="checkbox">
+        <input type="checkbox" class="completeToggle" aria-label="Mark done" />
+        <span class="checkmark"></span>
+      </label>
+      <div class="content">
+        <input class="title" aria-label="Edit title" />
+        <div class="meta">
+          <span class="badge priority"></span>
+          <input class="due" type="date" aria-label="Edit due date" />
+          <input class="tags" aria-label="Edit tags" />
+        </div>
+      </div>
+      <div class="item-actions">
+        <button class="btn ghost dup" title="Duplicate">Duplicate</button>
+        <button class="btn ghost del" title="Delete">Delete</button>
+      </div>
+    </li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
