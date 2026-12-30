@@ -92,15 +92,18 @@
   }
 
   /** Helpers **/
+  function localDay(){
+    const d = new Date();
+    return new Date(+d - d.getTimezoneOffset() * 60000).toISOString().slice(0,10);
+  }
   function isTodayISO(iso){
     if(!iso) return false;
-    const d = new Date();
-    const today = d.toISOString().slice(0,10);
+    const today = localDay();
     return iso === today;
   }
   function isOverdue(iso){
     if(!iso) return false;
-    const today = new Date().toISOString().slice(0,10);
+    const today = localDay();
     return iso < today;
   }
 
